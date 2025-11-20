@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack Trainer Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Blackjack Trainer <span class="pro-badge">PRO</span></h1>
+            <div class="mode-switch">
+                <span id="mode-label">Coach Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="mode-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </header>
+
+        <main class="game-table">
+            <div class="dealer-area">
+                <div class="hand-label">Dealer <span id="dealer-score" class="score-badge">0</span></div>
+                <div id="dealer-cards" class="cards-container">
+                    <!-- Cards injected here -->
+                </div>
+            </div>
+
+            <div class="center-info">
+                <div id="message-area" class="message">Welcome</div>
+                <div id="feedback-area" class="feedback"></div>
+            </div>
+
+            <div class="player-area">
+                <div class="hand-label">Player <span id="player-score" class="score-badge">0</span></div>
+                <div id="player-cards" class="cards-container">
+                    <!-- Cards injected here -->
+                </div>
+            </div>
+        </main>
+
+        <aside class="controls-panel">
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <span class="label">Bankroll</span>
+                    <span id="bankroll" class="value">$1000</span>
+                </div>
+                <div class="stat-box" id="count-box">
+                    <span class="label">True Count</span>
+                    <div class="count-container">
+                        <span id="true-count" class="value masked">???</span>
+                        <button id="btn-reveal-count" class="btn-icon" title="Reveal Count">👁️</button>
+                    </div>
+                </div>
+                <div class="stat-box" id="suggestion-box">
+                    <span class="label">Suggestion</span>
+                    <span id="suggestion" class="value">-</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <div id="betting-controls">
+                    <input type="number" id="bet-input" value="10" min="10" step="10">
+                    <button id="btn-deal" class="btn primary">Deal Hand</button>
+                </div>
+                <div id="game-controls" class="hidden">
+                    <button id="btn-hit" class="btn">Hit</button>
+                    <button id="btn-stand" class="btn">Stand</button>
+                    <button id="btn-double" class="btn">Double</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
